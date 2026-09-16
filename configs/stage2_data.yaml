@@ -1,0 +1,27 @@
+# Paths and flags for scripts/build_stage2_dataset.py
+# Update paths to your local copies of the Sanger/DepMap/CCLE tables.
+
+sanger_csv: /path/to/sanger-dose-response.csv
+model_csv: /path/to/Model.csv
+mrna_csv: /path/to/OmicsExpressionTPMLogp1HumanProteinCodingGenes.csv
+cnv_csv: /path/to/OmicsCNGeneWGS.csv
+mut_csv: /path/to/OmicsSomaticMutationsMatrixDamaging.csv
+meth_txt: /path/to/CCLE_RRBS_TSS_1kb_20180614.txt
+
+# JSON with the exact mrna/cnv/mut/meth gene lists the Stage 1 backbone was trained on
+tcga_gene_lists: /path/to/stage1_processed/selected_genes.json
+
+smiles_cache_path: /path/to/output/drug_smiles_cache.csv
+output_dir: /path/to/output/stage2_processed
+
+min_samples_per_drug: 50
+min_samples_per_cellline: 10
+
+warm_val_frac: 0.10
+warm_test_frac: 0.10
+cell_cold_frac: 0.20
+drug_cold_frac: 0.15
+seed: 42
+
+fp_radius: 2
+fp_nbits: 1024

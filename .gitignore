@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Data & model artifacts (never commit these — see README for how to obtain them)
+*.parquet
+*.npy
+*.npz
+*.pt
+*.pth
+*.pkl
+*.csv
+!configs/*.csv
+data/
+checkpoints/
+outputs/
+
+# Notebooks / editor cruft
+.ipynb_checkpoints/
+.vscode/
+.idea/
+*.DS_Store
+
+# Logs
+*.log
+wandb/

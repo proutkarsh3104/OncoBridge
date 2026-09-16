@@ -1,0 +1,90 @@
+# Stage 2 (drug-response) training config. Values match the paper (Section 2.5).
+
+path_mrna: /path/to/stage2_processed/ccle_mrna_scaled.parquet
+path_cnv: /path/to/stage2_processed/ccle_cnv_scaled.parquet
+path_mut: /path/to/stage2_processed/ccle_mut_scaled.parquet
+path_meth: /path/to/stage2_processed/ccle_meth_scaled.parquet
+path_smiles: /path/to/stage2_processed/drug_smiles.json
+path_drug2idx: /path/to/stage2_processed/drug2idx.json
+path_morgan_fp: /path/to/stage2_processed/drug_morgan_fps.npy
+path_morgan_fp_order: /path/to/stage2_processed/drug_morgan_fp_order.json
+
+split_paths:
+  warm:
+    train: /path/to/stage2_processed/split_warm_tr.parquet
+    val: /path/to/stage2_processed/split_warm_vl.parquet
+    test: /path/to/stage2_processed/split_warm_te.parquet
+  cell_cold:
+    train: /path/to/stage2_processed/split_cc_tr.parquet
+    val: /path/to/stage2_processed/split_cc_vl.parquet
+    test: /path/to/stage2_processed/split_cc_te.parquet
+  drug_cold:
+    train: /path/to/stage2_processed/split_dc_tr.parquet
+    val: /path/to/stage2_processed/split_dc_vl.parquet
+    test: /path/to/stage2_processed/split_dc_te.parquet
+
+backbone_checkpoint: /path/to/checkpoints/oncobridge_cmt_best.pt
+checkpoint_path_template: /path/to/checkpoints/oncobridge_drug_response_{split}_best.pt
+
+# Backbone dims (must match the Stage 1 checkpoint)
+num_mrna_genes: 8011
+num_cnv_genes: 3500
+num_mut_genes: 2500
+num_meth_genes: 6000
+embed_dim: 384
+num_heads: 8
+num_encoder_layers: 6
+num_cross_layers: 4
+cnn_kernel: 16
+cnn_stride: 16
+ff_dim: 1536
+dropout: 0.20
+gate_init: 1.5
+use_grad_checkpoint: false
+num_classes: 22
+
+# ChemBERTa
+chemberta_model: DeepChem/ChemBERTa-77M-MLM
+chemberta_dim: 384
+chemberta_max_len: 512
+chemberta_freeze_layers: 6
+
+# Morgan fingerprints
+morgan_dim: 1024
+
+# Fusion / regression head
+fusion_heads: 8
+fusion_dropout: 0.20
+
+# Training
+batch_size: 32
+grad_accum: 4
+num_workers: 4
+use_amp: true
+clip_grad: 1.0
+warmup_frac: 0.10
+
+# Phase 1: head + cross-attention + ChemBERTa upper layers + Morgan projections
+stage1_epochs: 25
+stage1_lr: 0.0005
+stage1_wd: 0.0001
+stage1_patience: 7
+
+# Phase 2: + backbone cross-modal layers/fusion + last-N modality encoder layers
+stage2_epochs: 30
+stage2_lr_head: 0.0001
+stage2_lr_cross: 0.00005
+stage2_lr_cbert: 0.00002
+stage2_lr_proj: 0.0001
+stage2_lr_mod_enc: 0.000005
+stage2_unfreeze_mod_layers: 2
+stage2_wd: 0.0001
+stage2_patience: 10
+
+# Pairwise ranking loss (drug-cold training only)
+ranking_loss_weight: 0.30
+
+# Tanimoto ensemble (drug-cold inference only)
+tanimoto_top_k: 5
+tanimoto_threshold: 0.20
+tanimoto_blend_weight: 0.40

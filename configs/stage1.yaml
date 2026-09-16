@@ -1,0 +1,54 @@
+# OncoBridge-CMT (Stage 1) training config.
+# Values below match the paper (Section 2.5).
+
+# Data (output of scripts using oncobridge.data.tcga_preprocessing)
+mrna_path: /path/to/stage1_processed/mrna_final.parquet
+cnv_path: /path/to/stage1_processed/cnv_final.parquet
+mut_path: /path/to/stage1_processed/mut_final.parquet
+meth_path: /path/to/stage1_processed/meth_final.parquet
+label_path: /path/to/stage1_processed/labels_final.parquet
+checkpoint_path: /path/to/checkpoints/oncobridge_cmt_best.pt
+
+# Gene selection (variance-coverage auto-k, capped per modality)
+auto_k_coverage: 0.88
+mrna_max_k: 9000
+cnv_max_k: 3500
+mut_max_k: 2500
+meth_max_k: 6000
+
+# Architecture
+embed_dim: 384
+num_heads: 8
+num_encoder_layers: 6
+num_cross_layers: 4
+cnn_kernel: 16
+cnn_stride: 16
+ff_dim: 1536
+dropout: 0.20
+gate_init: 1.5
+use_grad_checkpoint: true
+
+# Training
+epochs: 140
+batch_size: 64
+grad_accum: 8 # effective batch size 512
+lr: 0.0002
+weight_decay: 0.0003
+patience: 18
+label_smoothing: 0.05
+clip_grad: 1.0
+warmup_frac: 0.15
+num_workers: 4
+use_amp: true
+
+# Loss / class balancing
+max_class_weight: 8.0
+use_mixup: true
+mixup_prob: 0.50
+mixup_alpha: 0.2
+
+# Class filtering and split
+balanced_classes_only: true
+min_samples_per_class: 100
+use_test_set: true # true -> 70/15/15, false -> 80/20
+seed: 42

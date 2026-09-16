@@ -1,0 +1,15 @@
+# Paths and flags for oncobridge.data.tcga_preprocessing
+# Update paths to your local copies of the UCSC Xena TCGA tables.
+
+path_pheno: /path/to/TCGA_phenotype_denseDataOnlyDownload.tsv
+path_mrna: /path/to/EBAdjustPANCAN_IlluminaHiSeq_RNASeqV2.geneExp.xena
+path_cnv: /path/to/Gistic2_CopyNumber_Gistic2_all_thresholded.by_genes
+path_mut: /path/to/mc3.v0.2.8.PUBLIC.nonsilentGene.xena
+path_meth: /path/to/jhu-usc.edu_PANCAN_HumanMethylation450.betaValue_whitelisted.tsv
+path_meth_map: /path/to/probeMap_illuminaMethyl450_hg19_GPL16304_TCGAlegacy
+
+include_methylation: true
+meth_chunk_size: 10000
+mrna_var_quantile: 0.10
+
+output_dir: /path/to/output/stage1_processed
