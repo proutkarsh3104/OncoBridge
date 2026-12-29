@@ -1,0 +1,13 @@
+# Stage 1 (22-class) across three stratified splits. The seed-42 arm uses the reported figures
+# for that checkpoint: 95.83% accuracy, 0.9581 weighted F1, 0.9488 macro F1, 0.9560 MCC.
+# Repeated scorings of one checkpoint differ by about 0.1 accuracy points (non-deterministic inference).
+metric,mean,sd,ci95_low,ci95_high,min,max,n_runs
+Test accuracy (%),95.4642,0.4818,94.2673,96.6611,94.9183,95.83,3
+Weighted F1,0.9543,0.0054,0.9409,0.9677,0.9481,0.9581,3
+Macro F1,0.9454,0.0053,0.9322,0.9586,0.9393,0.9488,3
+MCC,0.9522,0.0051,0.9395,0.9648,0.9464,0.956,3
+
+run,epochs,test_accuracy,weighted_f1,macro_f1,mcc
+seed 42,105 of 140 (early stop),95.83,0.9581,0.9488,0.956
+seed 101,140 (fixed),94.9183,0.9481,0.9393,0.9464
+seed 202,140 (fixed),95.6443,0.9566,0.9482,0.9541
