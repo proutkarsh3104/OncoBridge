@@ -1,4 +1,5 @@
-# Paths and flags for scripts/build_stage2_dataset.py
+# Preprocessing parameters for the GDSC2/CCLE Stage 2 pipeline, as used by
+# notebooks/01_preprocessing/gdsc2_ccle_preprocessing_and_splits.ipynb.
 # Update paths to your local copies of the Sanger/DepMap/CCLE tables.
 
 sanger_csv: /path/to/sanger-dose-response.csv

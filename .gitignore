@@ -8,25 +8,19 @@ dist/
 .venv/
 venv/
 
-# Data & model artifacts (never commit these — see README for how to obtain them)
-*.parquet
-*.npy
-*.npz
+# Large artifacts that are never committed here.
+# Trained checkpoints live on Kaggle; raw and processed omics matrices are
+# downloaded from the public sources listed in docs/data-sources.md.
 *.pt
 *.pth
 *.pkl
-*.csv
-!configs/*.csv
-data/
 checkpoints/
 outputs/
+*.parquet
+!experiments/**/*.parquet
 
-# Notebooks / editor cruft
+# Editor and notebook cruft
 .ipynb_checkpoints/
 .vscode/
 .idea/
 *.DS_Store
-
-# Logs
-*.log
-wandb/

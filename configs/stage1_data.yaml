@@ -1,4 +1,5 @@
-# Paths and flags for oncobridge.data.tcga_preprocessing
+# Preprocessing parameters for the TCGA Stage 1 pipeline, as used by
+# notebooks/01_preprocessing/tcga_multiomics_preprocessing.ipynb.
 # Update paths to your local copies of the UCSC Xena TCGA tables.
 
 path_pheno: /path/to/TCGA_phenotype_denseDataOnlyDownload.tsv
