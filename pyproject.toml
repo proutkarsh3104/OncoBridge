@@ -1,7 +1,7 @@
 [project]
 name = "oncobridge"
 version = "1.0.0"
-description = "OncoBridge: a two-stage multi-omics cross-modal transformer for pan-cancer classification and drug response prediction"
+description = "OncoBridge: a transferable cross-modal multi-omics framework for pan-cancer classification and drug-response prediction"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }

@@ -1,6 +1,6 @@
 # OncoBridge
 
-**A cross-modal multi-omics framework for pan-cancer classification and drug-response prediction.**
+**A transferable cross-modal multi-omics framework for pan-cancer classification and drug-response prediction.**
 
 OncoBridge learns one representation of a tumor from four molecular layers — mRNA expression, copy
 number, somatic mutation and DNA methylation — and uses it for two tasks. Stage 1 classifies 22
@@ -188,8 +188,7 @@ Stage 2 protocol and how to rebuild any experiment's summary tables without a GP
 
 ## Citation
 
-> Tiwari, U., Nenavath, H., Verma, H.K. *OncoBridge: a cross-modal multi-omics framework for
-> pan-cancer classification and drug-response prediction.*
+> Tiwari, U., Nenavath, H., Verma, H.K. *OncoBridge: a transferable cross-modal multi-omics framework for pan-cancer classification and drug-response prediction.*
 
 ## License
 
